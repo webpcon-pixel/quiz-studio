@@ -6,6 +6,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o project.zip
+      - run: |
+          mkdir -p app/src/main/res/drawable
+          cp icon.png app/src/main/res/drawable/icon.png
+          sed -i 's/<application /<application android:icon="@drawable\/icon" /' app/src/main/AndroidManifest.xml
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
